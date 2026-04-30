@@ -69,7 +69,7 @@ int runAI() {
 
     // 2. 如果有找到可以吃的棋子，執行「吃子」動作
     if (maxTargetValue != -1) {
-        printf("AI 決定吃子：位於 (%d, %d) 的棋子 吃了 位於 (%d, %d) 的棋子\n", bestMoveR1, bestMoveC1, bestMoveR2, bestMoveC2);
+        printf("AI decided to capture: Piece at (%d, %d) captured piece at (%d, %d)\n", bestMoveR1, bestMoveC1, bestMoveR2, bestMoveC2);
         
         // 執行移動與吃子
         board[bestMoveR2][bestMoveC2] = board[bestMoveR1][bestMoveC1];
@@ -100,7 +100,7 @@ int runAI() {
             compColor = getPieceColor(board[r][c]);
             playerColor = (compColor == 1) ? 2 : 1;
         }
-        printf("AI 找不到東西吃，隨機翻開了 (%d, %d)\n", r, c);
+        printf("AI couldn't find any piece to capture, randomly flipped (%d, %d)\n", r, c);
         return 1; // 回傳 1 代表 AI 已經完成翻牌
     }
 

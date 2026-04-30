@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 > nul
 if not exist libfreeglut.dll (
     echo Copying libfreeglut.dll to current directory...
     copy "Vendor\FreeGLUT\freeglut\bin\libfreeglut.dll" . > nul

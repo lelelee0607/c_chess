@@ -369,6 +369,9 @@ DWORD WINAPI network_main(LPVOID lpParam) {
     if (strcmp(_assigned_role, "first") == 0) strcpy(my_role_ab, "A");
     else if (strcmp(_assigned_role, "second") == 0) strcpy(my_role_ab, "B");
 
+    // TODO: 這裡的 enable_bot 應該根據網頁傳來的 JSON 決定
+    int enable_bot = 1;
+
     printf("Waiting for game to start...\n");
 
     // 3. 進入等待與更新的無窮迴圈
@@ -398,10 +401,10 @@ DWORD WINAPI network_main(LPVOID lpParam) {
                 // a. 輪到我們的角色 (my_role_ab)
                 // b. 是新的盤面 (total_moves 改變，避免同一回合重複執行)
                 if (strcmp(current_turn_role, my_role_ab) == 0 && current_total_moves != last_total_moves) {
-                    printf("It's my turn (Role %s, Move %d). Thinking...\n", my_role_ab, current_total_moves);
-                    
-                    make_move(board_data, my_role_ab);
-                    
+                    if (enable_bot) {
+                        printf("It's my turn (Role %s, Move %d). Auto-Bot Thinking...\n", my_role_ab, current_total_moves);
+                        make_move(board_data, my_role_ab);
+                    }
                     last_total_moves = current_total_moves;
                 }
             }
