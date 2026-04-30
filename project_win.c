@@ -251,13 +251,15 @@ void display() {
     char info[100];
     void* uiFont = GLUT_BITMAP_HELVETICA_18;
     if (state == 0) {
-        drawText(-0.55, 0.85, "Welcome to Dark Chess! Press '1' (Player First) or '2' (AI First)", 1, 1, 1, uiFont);
+        drawText(-0.85, 0.85, "Welcome! Press '1' (Player First) or '2' (AI First) or '3' (Join Server)", 1, 1, 1, uiFont);
     } else if (state == 1) {
         sprintf(info, "Turn: %s   |   Player (%s): %d/10   |   Comp: %d/10", 
                 turn == 0 ? "Player" : "Computer",
                 playerColor == 0 ? "?" : (playerColor == 1 ? "Red" : "Black"),
                 playerMoves, compMoves);
         drawText(-0.7, 0.85, info, 1, 0.9, 0.6, uiFont);
+    } else if (state == 3) {
+        drawText(-0.4, 0.85, "Network Mode: Check Terminal!", 1, 0.5, 0.5, uiFont);
     } else {
         drawText(-0.25, 0.85, "--- GAME OVER ---", 1, 0.3, 0.3, uiFont);
     }
@@ -304,6 +306,8 @@ void display() {
     glutSwapBuffers();
 }
 
+extern DWORD WINAPI network_main(LPVOID lpParam);
+
 void keyboard(unsigned char key, int x, int y) {
     if (state == 0) {
         if (key == '1') { state = 1; turn = 0; glutPostRedisplay(); }
@@ -311,6 +315,11 @@ void keyboard(unsigned char key, int x, int y) {
             state = 1; turn = 1; 
             glutPostRedisplay();
             glutTimerFunc(500, computerTurnTimer, 0); 
+        }
+        else if (key == '3') {
+            state = 3;
+            glutPostRedisplay();
+            CreateThread(NULL, 0, network_main, NULL, 0, NULL);
         }
     }
 }
