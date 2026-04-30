@@ -6,8 +6,8 @@ if not exist libfreeglut.dll (
 
 taskkill /F /IM project_win.exe >nul 2>&1
 
-echo Compiling project_win.c and AI.c...
-gcc project_win.c AI.c -o project_win.exe -I"Vendor\FreeGLUT\freeglut\include" -L"Vendor\FreeGLUT\freeglut\lib\x64" -lfreeglut -lopengl32 -lglu32
+echo Compiling project_win.c, AI.c, and connection.c...
+gcc project_win.c AI.c connection.c -o project_win.exe -I"Vendor\FreeGLUT\freeglut\include" -L"Vendor\FreeGLUT\freeglut\lib\x64" -lfreeglut -lopengl32 -lglu32 -lws2_32
 if %errorlevel% neq 0 (
     echo.
     echo Compilation failed!
