@@ -248,7 +248,7 @@ void make_move(const char* json, const char* my_role_ab) {
         if (strcmp(pStr, "Covered") == 0) {
             b[r][c] = 0; 
             rev[r][c] = 0;
-            board[r][c] = 0;
+            board[r][c] = -1; // 設為非 0 讓 UI 顯示覆蓋的棋子
             revealed[r][c] = 0;
         } else if (strcmp(pStr, "Null") == 0) {
             b[r][c] = 0;
