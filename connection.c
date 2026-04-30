@@ -14,9 +14,9 @@
 // =======================
 // UI 同步變數與函式 (與 project_win.c 共享)
 // =======================
+#include <GL/glut.h>
 extern int board[4][8];
 extern int revealed[4][8];
-extern void glutPostRedisplay();
 
 static SOCKET _global_socket = INVALID_SOCKET;
 static char _assigned_role[10] = ""; // "first" or "second"
